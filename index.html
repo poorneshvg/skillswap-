@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>SkillSwap | Skill Exchange Platform</title>
+
+    <link rel="stylesheet" href="skill.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+
+            <div class="logo">
+                <i class="fa-solid fa-arrows-rotate"></i>
+                SkillSwap
+            </div>
+
+            <p class="tagline">Learn. Teach. Exchange.</p>
+
+            <nav>
+                <button class="nav active"
+                        onclick="showPage('dashboard',this)">
+                    <i class="fa-solid fa-house"></i>
+                    Dashboard
+                </button>
+
+                <button class="nav"
+                        onclick="showPage('explore',this)">
+                    <i class="fa-solid fa-compass"></i>
+                    Explore Skills
+                </button>
+
+                <button class="nav"
+                        onclick="showPage('requests',this)">
+                    <i class="fa-solid fa-handshake"></i>
+                    Swap Requests
+                </button>
+
+                <button class="nav"
+                        onclick="showPage('favorites',this)">
+                    <i class="fa-solid fa-heart"></i>
+                    Favourites
+                </button>
+
+                <button class="nav"
+                        onclick="showPage('profile',this)">
+                    <i class="fa-solid fa-user"></i>
+                    My Profile
+                </button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button onclick="logout()">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    Logout
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+
+            <header class="topbar">
+
+                <button class="menu-btn"
+                        onclick="toggleMenu()">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+
+                <h2 id="pageTitle">Dashboard</h2>
+
+                <div class="user-info">
+                    <span id="username">Student</span>
+                    <div class="avatar">S</div>
+                </div>
+
+            </header>
+
+            <!-- Dashboard -->
+            <section id="dashboard" class="page">
+
+                <div class="hero">
+
+                    <div>
+                        <span class="hero-tag">
+                            ✨ Welcome to SkillSwap
+                        </span>
+
+                        <h1>Exchange Skills,<br>
+                            Grow Together.</h1>
+
+                        <p>
+                            Share what you know and learn
+                            something new from students.
+                        </p>
+
+                        <button class="primary-btn"
+                            onclick="openExplore()">
+                            Explore Skills
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="hero-art">🤝</div>
+
+                </div>
+
+                <!-- Statistics -->
+                <div class="stats">
+
+                    <div class="stat-card">
+                        <i class="fa-solid fa-users"></i>
+                        <h2 id="studentCount">0</h2>
+                        <p>Skill Partners</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <h2 id="requestCount">0</h2>
+                        <p>Swap Requests</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fa-solid fa-heart"></i>
+                        <h2 id="favoriteCount">0</h2>
+                        <p>Favourites</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <h2 id="acceptedCount">0</h2>
+                        <p>Accepted Swaps</p>
+                    </div>
+
+                </div>
+
+                <div class="section-heading">
+                    <h2>Recommended Partners</h2>
+
+                    <button class="link-btn"
+                            onclick="openExplore()">
+                        View All →
+                    </button>
+                </div>
+
+                <div class="skill-grid"
+                     id="recommended"></div>
+
+            </section>
+
+            <!-- Explore Skills -->
+            <section id="explore" class="page hidden">
+
+                <h1>Explore Skills</h1>
+
+                <p>Find the right learning partner.</p>
+
+                <div class="search-area">
+
+                    <input type="search"
+                           id="search"
+                           placeholder="Search skills or students..."
+                           oninput="renderExplore()">
+
+                    <select id="category"
+                            onchange="renderExplore()">
+
+                        <option value="">All Categories</option>
+                        <option value="Programming">Programming</option>
+                        <option value="Design">Design</option>
+                        <option value="Communication">Communication</option>
+                        <option value="Technology">Technology</option>
+                        <option value="Academic">Academic</option>
+
+                    </select>
+
+                </div>
+
+                <div class="skill-grid"
+                     id="exploreGrid"></div>
+
+            </section>
+
+            <!-- Requests -->
+            <section id="requests" class="page hidden">
+
+                <h1>Swap Requests</h1>
+
+                <p>Track your skill exchange requests.</p>
+
+                <div id="requestList"></div>
+
+            </section>
+
+            <!-- Favourites -->
+            <section id="favorites" class="page hidden">
+
+                <h1>Favourite Partners</h1>
+
+                <div class="skill-grid"
+                     id="favoriteGrid"></div>
+
+            </section>
+
+            <!-- Profile -->
+            <section id="profile" class="page hidden">
+
+                <h1>My Profile</h1>
+
+                <form class="profile-form"
+                      onsubmit="saveProfile(event)">
+
+                    <label>Full Name</label>
+                    <input id="profileName" required>
+
+                    <label>College / Institution</label>
+                    <input id="profileCollege">
+
+                    <label>Skills You Offer</label>
+                    <input id="profileOffer"
+                           placeholder="C, HTML, CSS" required>
+
+                    <label>Skills You Want to Learn</label>
+                    <input id="profileWant"
+                           placeholder="Python, Java" required>
+
+                    <label>About You</label>
+                    <textarea id="profileAbout"
+                              rows="4"></textarea>
+
+                    <button class="primary-btn" type="submit">
+                        Save Profile
+                    </button>
+
+                </form>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+
+        <div class="modal-content">
+
+            <h2>Welcome to SkillSwap</h2>
+            <p>Enter your details to continue.</p>
+
+            <form onsubmit="login(event)">
+
+                <input id="loginName"
+                       placeholder="Your name" required>
+
+                <input id="loginEmail"
+                       type="email"
+                       placeholder="Email address" required>
+
+                <button class="primary-btn" type="submit">
+                    Get Started
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Swap Request Modal -->
+    <div class="modal hidden" id="swapModal">
+
+        <div class="modal-content">
+
+            <button class="close-btn"
+                    onclick="closeSwap()">×</button>
+
+            <h2>Send Swap Request</h2>
+
+            <p id="swapTarget"></p>
+
+            <form onsubmit="sendRequest(event)">
+
+                <label>Skill you will teach</label>
+
+                <input id="teachSkill"
+                       placeholder="Example: C Programming"
+                       required>
+
+                <label>Skill you want to learn</label>
+
+                <input id="learnSkill" required>
+
+                <label>Message</label>
+
+                <textarea id="swapMessage"
+                          rows="3"
+                          placeholder="Introduce yourself">
+                </textarea>
+
+                <button class="primary-btn" type="submit">
+                    Send Request
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="skill.js"></script>
+
+</body>
+</html>
